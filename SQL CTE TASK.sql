@@ -49,5 +49,6 @@ with recent_empl as (select first_name ,hire_date from employees where hire_date
 -- 3. Using a CTE, show each city with its number of employees, only for cities with 5 or more employees.
 with city_count as (select city,count(*) as total_employees from employees group by city)select * from city_count where total_employees>=5;
 -- 4. Using a CTE, show the first name and total pay (salary plus commission) of employees whose total pay is above 80000.
-with employee_pay as (select first_name,total_pay from employee_pay where total
+WITH total_pay AS (SELECT first_name,salary + COALESCE(commission, 0) AS total_salary FROM employees)SELECT *FROM total_pay WHERE total_salary > 80000;
 -- 5. Using two CTEs, show how many employees earn 50000 or less and how many earn more than 50000.
+  WITH low_salary AS ( SELECT *FROM employees WHERE salary <= 50000),high_salary AS (SELECT *FROM employees WHERE salary > 50000)SELECT (SELECT COUNT(*) FROM low_salary) AS low_salary_count, (SELECT COUNT(*) FROM high_salary) AS high_salary_count;
